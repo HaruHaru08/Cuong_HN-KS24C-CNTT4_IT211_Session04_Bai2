@@ -1,0 +1,30 @@
+package com.example.it211_session04_bai2.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.UUID;
+
+@Entity
+@Table(name = "orders")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Order {
+
+    @Id
+    private String orderId;
+
+    private String customerName;
+    private String address;
+    private String productId;
+    private int quantity;
+
+    public void generateOrderId() {
+        this.orderId = UUID.randomUUID().toString();
+    }
+}
